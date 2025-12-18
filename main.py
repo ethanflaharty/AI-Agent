@@ -2,11 +2,10 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
-client = genai.Client(api_key="GEMINI_API_KEY")
+client = genai.Client(api_key="AIzaSyBcptPb47uMst25UKgAA9i4YMOXUlKoMsA")
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
-print("API key from env:", repr(api_key))
 if not api_key:
     raise RuntimeError("GEMINI_API_KEY environment variable not set")
 
