@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
-client = genai.Client(api_key=api_key)
+client = genai.Client(api_key="Gemini_API_Key")
 
 load_dotenv()
 api_key = os.environ.get("Gemini_API_Key")
