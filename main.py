@@ -14,7 +14,7 @@ response = client.models.generate_content(
 )
 if not response.usage_metadata:
     raise RuntimeError("Gemini API response appears to be malformed")
-print("Promopt tokens:", response.usage_metadata.prompt_token_count)
+print("Prompt tokens:", response.usage_metadata.prompt_token_count)
 print("Response tokens:", response.usage_metadata.candidates_token_count)
 print(response.text)
 
