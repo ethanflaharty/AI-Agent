@@ -44,8 +44,9 @@ def generate_content(client, messages, verbose):
         print("Prompt tokens:", response.usage_metadata.prompt_token_count)
         print("Response tokens:", response.usage_metadata.candidates_token_count)
     print("Response:")
-    if response.function_calls is not None:
-        print(f'Calling function: {response.name}({response.args})')
+    function_call = response.function_call
+    if function_call is not None:
+        print(f'Calling function: {function_call.name}({function_call.args})')
     else:
         print(response.text)
 
