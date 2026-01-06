@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 
 
 def write_file(working_directory, file_path, content):
@@ -16,3 +17,21 @@ def write_file(working_directory, file_path, content):
         return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception as e:
         return f'Error: {e}'
+    
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="writes the files contents and returns a note saying that it was successfull and the length of the content",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="path to the file being used",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="content being writen the the file being used"
+            ),
+         },
+    ),
+)

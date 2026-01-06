@@ -1,6 +1,7 @@
 import os
 
 from config import MAX_CHARS
+from google.genai import types
 
 
 def get_file_content(working_directory, file_path):
@@ -20,3 +21,18 @@ def get_file_content(working_directory, file_path):
         return content
     except Exception as e:
         return f'Error reading file "{file_path}": {e}'
+    
+schema_get_files_content = types.FunctionDeclaration(
+    name="get_files_content",
+    description="Gets the contents of a file, and returns the contents",
+    parameters=types.Schema(
+        required=["file_path"],
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="path to the file being used",
+            ),
+        },
+    ),
+)
