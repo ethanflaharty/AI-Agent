@@ -44,15 +44,12 @@ schema_run_python_file = types.FunctionDeclaration(
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="path to the file that is being used in the call",
-            ),
+                description="path to the file that is being used in the call"),
             "args": types.Schema(
                 type=types.Type.ARRAY,
-                items=types.Schema(
-                       type=types.Type.STRING,
-                    ),
-                    description="Optional list of arguments to pass to the Python script" 
-                ),
-            },
-        ),
+                items=types.Schema(type=types.Type.STRING),
+                description="Optional list of arguments to pass to the Python script")
+        },
+        required=["file_path"],
     ),
+)
