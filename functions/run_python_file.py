@@ -48,14 +48,11 @@ schema_run_python_file = types.FunctionDeclaration(
             ),
             "args": types.Schema(
                 type=types.Type.ARRAY,
-                description="optional arument",
-                items={
-                    "items": types.Schema(
+                items=types.Schema(
                        type=types.Type.STRING,
-                       description="the item for the args parameter" 
                     ),
-                },
-            ),
-        },
+                    description="Optional list of arguments to pass to the Python script" 
+                ),
+            },
+        ),
     ),
-)
