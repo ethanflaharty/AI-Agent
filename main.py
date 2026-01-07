@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from prompts import system_prompt
-from functions.call_functions import available_functions
+from functions.call_functions import *
 
 
 
@@ -51,6 +51,18 @@ def generate_content(client, messages, verbose):
     else:
         print(response.text)
 
+    function_response = []
+    for function_call in response.function_calls:
+        result = call_function(function_call, verbose)
+        if(
+            not result.parts
+            or not result.parts[0].function_response
+            or not result.parts[0].function_response.response
+        ):
+            raise RuntimeError(f"Empty function response for {function_call.name}")
+        if verbose:
+            print(f"-> {result.parts[0].function_response.response}")
+        function_response.append(result.parts[0])
 
 if __name__ == "__main__":
     main()
